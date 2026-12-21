@@ -1,15 +1,13 @@
-# 紧凑文本编码接口草案
+# format_ascii85 API
 
-建议导入名为 `format_ascii85`。以下为讨论用伪签名，未承诺 K ABI。
+Import as `format_ascii85`.
 
-```text
-decode_ascii85(input, options) -> Result
-ascii85_diagnostic(error) -> Diagnostic
+```k
+fn ascii85_diagnostic(rc: i64) -> const u8[:]
+fn encoded_max_len(src_len: i64, adobe: bool) -> i64
+fn encode_ascii85(src: const u8[:], adobe: bool, fold_spaces: bool, out: u8[>..]&)
+fn decode_ascii85(s: const u8[:], adobe: bool, fold_spaces: bool, out: u8[>..]&, line: i64&, col: i64&) -> i64
+fn encode_adobe(src: const u8[:], out: u8[>..]&)
+fn decode_adobe(s: const u8[:], out: u8[>..]&) -> bool
+fn is_valid_ascii85(s: const u8[:], adobe: bool, fold_spaces: bool) -> bool
 ```
-
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 交换记录与编码设置，首个夹具使用「为紧凑文本编码构造最小有效交换记录与编码设置，调用 decode_ascii85。对照组覆盖空列、特殊字符及混合换行」 |
-| 成功 | 返回规范字段或编码文本，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。畸形字段返回行列信息 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |

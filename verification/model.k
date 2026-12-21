@@ -15,4 +15,7 @@ fn main() {
             law(k, mode != 1, rc == 0, ok); k += 1;
         } j += 1;
     } } }
+    var ae: u8[>..] = []; format_ascii85::encode_adobe("Hello, world!", ae);
+    var ad: u8[>..] = []; let aok = format_ascii85::decode_adobe(ae[..], ad);
+    law(k, true, aok, ad[..] == "Hello, world!" && format_ascii85::encoded_max_len(13, true) == 24 && format_ascii85::is_valid_ascii85(ae[..], true, false));
 }

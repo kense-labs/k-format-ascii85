@@ -2,6 +2,14 @@
 
 All notable changes to `k-format-ascii85` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- `encoded_max_len`, `encode_adobe`, `decode_adobe`, and `is_valid_ascii85`.
+
+### Changed
+- Eliminated intermediate `buf` allocation in `decode_ascii85` by writing directly to `out` with rollback on error.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
