@@ -1,1 +1,15 @@
-{"scope":"ASCII85 编解码支持可选 Adobe 边界、z 零组、可选 y 空格组和混合空白。检查 32 位溢出、短组和边界，错误位置按一基行列报告。未实现 Z85 或 RFC 1924 字母表。","domain":"两种边界和两种空格缩写配置、0–17 字节混合数据，交叉正常、换行后非法字符及尾随空白。使用 Python base64.a85encode 固定向量，另测 Hello, world!、溢出、组内缩写、换行及往返。","mutant":["v = v * 85 + 84","v = v * 85 + 0"]}
+{
+  "scope": "ASCII85 编解码支持可选 Adobe 边界、z 零组、可选 y 空格组和混合空白。检查 32 位溢出、短组和边界，错误位置按一基行列报告。未实现 Z85 或 RFC 1924 字母表。",
+  "domain": "两种边界和两种空格缩写配置、0–17 字节混合数据，交叉正常、换行后非法字符及尾随空白。使用 Python base64.a85encode 固定向量，另测 Hello, world!、溢出、组内缩写、换行及往返。",
+  "mutant": [
+    "v = v * 85 + 84",
+    "v = v * 85 + 0"
+  ],
+  "verifiedBounds": {
+    "full": 217,
+    "prefix": 216,
+    "previousFull": 216,
+    "previousSource": "28ccff790edfa13467990ba5b375f174758c6075",
+    "preservedRowsSha256": "888a01b417738102e8ba411564416bf527f5f5b44989a57733a683efb8f5e417"
+  }
+}
