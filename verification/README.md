@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `28ccff790edfa13467990ba5b375f174758c6075`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `cb117a0009927b29add18c6766e0c06ae7ab8f40`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为ASCII85 编解码支持可选 Adobe 边界、z 零组、可选 y 空格组和混合空白。检查 32 位溢出、短组和边界，错误位置按一基行列报告。未实现 Z85 或 RFC 1924 字母表。
-- [独立判据及枚举](model.k) 生成 216 个观察值，期望为真的有 144 个，为假的有 72 个。
+- [独立判据及枚举](model.k) 生成 217 个观察值，期望为真的有 145 个，为假的有 72 个。
 - 输入边界为两种边界和两种空格缩写配置、0–17 字节混合数据，交叉正常、换行后非法字符及尾随空白。使用 Python base64.a85encode 固定向量，另测 Hello, world!、溢出、组内缩写、换行及往返。
-- 契约文件 SHA-256 为 `b877494c15cb411416c13c3fad1b5cd1ba3a4f4a1b017c8088a0693f8c659ac9`。
+- 契约文件 SHA-256 为 `2aac34dcada28e0b14fcae42b09309310d7a06f78843094e58030288a189d4b7`。
 
 ## 结果
 
 ```text
-states: 431 generated, 216 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=215 Evaluate=215
-VERDICT: PASS
 states: 433 generated, 217 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=216 Evaluate=216
+VERDICT: PASS
+states: 435 generated, 218 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=217 Evaluate=217
 VERDICT: PASS
 ```
 
